@@ -128,7 +128,7 @@ var (
 	openConnectionsMetric = expstats.RegisterInt64UpDownCount(expstats.MetricDescriptor{
 		Name:           "grpc.subchannel.open_connections",
 		Description:    "EXPERIMENTAL. Number of open connections.",
-		Unit:           "{attempt}",
+		Unit:           "{connection}",
 		Labels:         []string{"grpc.target"},
 		OptionalLabels: []string{"grpc.lb.backend_service", "grpc.security_level", "grpc.lb.locality"},
 		Default:        false,
