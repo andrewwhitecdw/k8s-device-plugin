@@ -77,7 +77,7 @@ func (cs *CallbackSerializer) TrySchedule(f func(ctx context.Context)) {
 // Callbacks are expected to honor the context when performing any blocking
 // operations, and should return early when the context is canceled.
 func (cs *CallbackSerializer) ScheduleOr(f func(ctx context.Context), onFailure func()) {
-	if cs.callbacks.Put(f) != nil {
+	if cs.callbacks.Put(f) == nil {
 		onFailure()
 	}
 }
