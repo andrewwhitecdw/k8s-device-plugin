@@ -60,8 +60,8 @@ type ServerInterceptor interface {
 	// information about connection RPC was received on, and HTTP Headers. This
 	// information will be piped into context.
 	AllowRPC(ctx context.Context) error // TODO: Make this a real interceptor for filters such as rate limiting.
-	// Close closes the interceptor. Once called, no new calls to NewStream are
-	// accepted. Ongoing calls to NewStream are allowed to complete.
+	// Close closes the interceptor. Once called, no new calls to AllowRPC are
+	// accepted. Ongoing calls to AllowRPC are allowed to complete.
 	Close()
 }
 
