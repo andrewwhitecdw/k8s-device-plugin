@@ -531,7 +531,10 @@ func (t *http2Client) Peer() *peer.Peer {
 // to be the last frame loopy writes to the transport.
 func (t *http2Client) outgoingGoAwayHandler(g *goAway) (bool, error) {
 	t.mu.Lock()
-	maxStreamID := t.nextID - 2
+	var maxStreamID uint32
+	if t.nextID > 1 {
+		maxStreamID = t.nextID - 2
+	}
 	t.mu.Unlock()
 	if err := t.framer.fr.WriteGoAway(maxStreamID, http2.ErrCodeNo, g.debugData); err != nil {
 		return false, err
