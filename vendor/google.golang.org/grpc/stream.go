@@ -1894,11 +1894,12 @@ func MethodFromServerStream(stream ServerStream) (string, bool) {
 	return Method(stream.Context())
 }
 
-// prepareMsg returns the hdr, payload and data using the compressors passed or
-// using the passed preparedmsg. The returned boolean indicates whether
-// compression was made and therefore whether the payload needs to be freed in
-// addition to the returned data. Freeing the payload if the returned boolean is
-// false can lead to undefined behavior.
+// prepareMsg returns the hdr, data, payload and payloadFormat for the message
+// using the compressors passed or using the passed preparedmsg. The
+// payloadFormat's isCompressed method reports whether compression was made,
+// and therefore whether the payload needs to be freed in addition to the
+// returned data. If isCompressed reports false, payload and data share the same
+// buffers and freeing the payload can lead to undefined behavior.
 func prepareMsg(m any, codec baseCodec, cp Compressor, comp encoding.Compressor, pool mem.BufferPool) (hdr []byte, data, payload mem.BufferSlice, pf payloadFormat, err error) {
 	if preparedMsg, ok := m.(*PreparedMsg); ok {
 		return preparedMsg.hdr, preparedMsg.encodedData, preparedMsg.payload, preparedMsg.pf, nil
