@@ -200,7 +200,7 @@ func (r *recvBufferReader) read(n int) (buf mem.Buffer, err error) {
 func (r *recvBufferReader) readMessageHeaderClient(header []byte) (n int, err error) {
 	// If the context is canceled, then closes the stream with nil metadata.
 	// closeStream writes its error parameter to r.recv as a recvMsg.
-	// r.readAdditional acts on that message and returns the necessary error.
+	// r.readMessageHeaderAdditional acts on that message and returns the necessary error.
 	select {
 	case <-r.ctxDone:
 		// Note that this adds the ctx error to the end of recv buffer, and
